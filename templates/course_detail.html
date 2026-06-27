@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section split">
+  <div>
+    <span class="badge">{{ course.language }} · {{ course.level }}</span>
+    <h1>{{ course.title }}</h1>
+    <p>{{ course.description }}</p>
+    {% if not enrollment %}
+      <form method="post" action="{{ url_for('enroll', course_id=course.id) }}">
+        <button class="button" type="submit">Choose this course</button>
+      </form>
+    {% else %}
+      <div class="progress-wrap">
+        <span>Progress {{ enrollment.progress }}%</span>
+        <div class="progress-bar"><span style="width: {{ enrollment.progress }}%"></span></div>
+      </div>
+      <a class="button" href="{{ url_for('quiz', course_id=course.id) }}">Take quiz</a>
+      {% if enrollment.completed %}
+        <a class="button ghost" href="{{ url_for('certificate', enrollment_id=enrollment.id) }}">View certificate</a>
+      {% endif %}
+    {% endif %}
+  </div>
+  <aside class="side-panel">
+    <h2>Modules</h2>
+    {% for module in course.modules|sort(attribute="sort_order") %}
+      <article class="module-item">
+        <h3>{{ loop.index }}. {{ module.title }}</h3>
+        <p>{{ module.content }}</p>
+        {% if enrollment %}
+          <form method="post" action="{{ url_for('update_progress', course_id=course.id) }}">
+            <input type="hidden" name="progress" value="{{ (loop.index / course.modules|length * 70)|round|int }}">
+            <button class="text-button" type="submit">Mark module read</button>
+          </form>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </aside>
+</section>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section split">
+  <div>
+    <h1>Contact</h1>
+    <p>Send questions about courses, language support, certificates, or account access.</p>
+  </div>
+  <form class="form-card" method="post">
+    {% if sent %}<p class="success">Message sent successfully.</p>{% endif %}
+    <label>Name <input type="text" name="name" required></label>
+    <label>Email <input type="email" name="email" required></label>
+    <label>Message <textarea name="message" rows="5" required></textarea></label>
+    <button class="button" type="submit">Send message</button>
+  </form>
+</section>
+{% endblock %}

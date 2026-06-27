@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section">
+  <h1>Dashboard</h1>
+  <div class="stats-row">
+    <div class="stat"><strong>{{ enrollments|length }}</strong><span>Courses chosen</span></div>
+    <div class="stat"><strong>{{ enrollments|selectattr("completed")|list|length }}</strong><span>Completed</span></div>
+    <div class="stat"><strong>{{ (enrollments|sum(attribute="quiz_score") / (enrollments|length or 1))|round|int }}%</strong><span>Avg quiz</span></div>
+  </div>
+  <div class="chart-panel">
+    <canvas id="progressChart" height="140"></canvas>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Course</th><th>Progress</th><th>Quiz</th><th>Status</th><th>Certificate</th></tr></thead>
+      <tbody>
+        {% for item in enrollments %}
+          <tr>
+            <td>{{ item.course.title }}</td>
+            <td>{{ item.progress }}%</td>
+            <td>{{ item.quiz_score }}%</td>
+            <td>{{ "Completed" if item.completed else "In progress" }}</td>
+            <td>
+              {% if item.completed %}
+                <a href="{{ url_for('certificate', enrollment_id=item.id) }}">Open</a>
+              {% else %}
+                Pending
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

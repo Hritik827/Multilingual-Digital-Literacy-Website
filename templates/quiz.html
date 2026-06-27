@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section narrow">
+  <h1>{{ course.title }} quiz</h1>
+  <form class="quiz-form" method="post">
+    {% for q in questions %}
+      <fieldset>
+        <legend>{{ loop.index }}. {{ q.question }}</legend>
+        <label><input type="radio" name="q{{ q.id }}" value="A" required> {{ q.option_a }}</label>
+        <label><input type="radio" name="q{{ q.id }}" value="B"> {{ q.option_b }}</label>
+        <label><input type="radio" name="q{{ q.id }}" value="C"> {{ q.option_c }}</label>
+      </fieldset>
+    {% endfor %}
+    <button class="button" type="submit">Submit quiz</button>
+  </form>
+</section>
+{% endblock %}

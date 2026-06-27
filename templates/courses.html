@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section">
+  <div class="section-title">
+    <h1>Courses and modules</h1>
+    <form class="filter-form" method="get">
+      <select name="language" onchange="this.form.submit()">
+        <option value="">All languages</option>
+        {% for language in ["English", "Hindi", "Spanish"] %}
+          <option value="{{ language }}" {% if selected_language == language %}selected{% endif %}>{{ language }}</option>
+        {% endfor %}
+      </select>
+    </form>
+  </div>
+  <div class="card-grid">
+    {% for course in courses %}
+      <article class="card course-card">
+        <span class="badge">{{ course.language }} · {{ course.duration }}</span>
+        <h2>{{ course.title }}</h2>
+        <p>{{ course.description }}</p>
+        <p class="muted">{{ course.modules|length }} modules · {{ course.level }}</p>
+        <a class="button" href="{{ url_for('course_detail', course_id=course.id) if current_user else url_for('login') }}">Open course</a>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

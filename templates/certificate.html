@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="certificate">
+  <p class="eyebrow">Certificate of Completion</p>
+  <h1>{{ enrollment.user.name }}</h1>
+  <p>has successfully completed</p>
+  <h2>{{ enrollment.course.title }}</h2>
+  <p>Quiz score: {{ enrollment.quiz_score }}%</p>
+  <p class="cert-code">Certificate ID: {{ enrollment.certificate_code }}</p>
+  <button class="button" onclick="window.print()">Print certificate</button>
+</section>
+{% endblock %}

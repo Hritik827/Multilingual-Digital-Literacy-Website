@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section">
+  <h1>Admin panel</h1>
+  <div class="admin-grid">
+    <form class="form-card" method="post" action="{{ url_for('admin_course') }}">
+      <h2>Add course</h2>
+      <label>Title <input name="title" required></label>
+      <label>Language <input name="language" required></label>
+      <label>Level <input name="level" required></label>
+      <label>Duration <input name="duration" required></label>
+      <label>Description <textarea name="description" rows="4" required></textarea></label>
+      <button class="button" type="submit">Save course</button>
+    </form>
+    <div class="panel">
+      <h2>Course summary</h2>
+      <p>{{ courses|length }} courses stored.</p>
+      <p>{{ enrollments|selectattr("completed")|list|length }} completed enrollments.</p>
+      <p>{{ users|length }} registered users.</p>
+    </div>
+  </div>
+
+  <h2>Users, course choices, and completion</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>User</th><th>Email</th><th>Course selected</th><th>Progress</th><th>Quiz</th><th>Completed</th></tr></thead>
+      <tbody>
+        {% for item in enrollments %}
+          <tr>
+            <td>{{ item.user.name }}</td>
+            <td>{{ item.user.email }}</td>
+            <td>{{ item.course.title }}</td>
+            <td>{{ item.progress }}%</td>
+            <td>{{ item.quiz_score }}%</td>
+            <td>{{ "Yes" if item.completed else "No" }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Contact messages</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Name</th><th>Email</th><th>Message</th><th>Date</th></tr></thead>
+      <tbody>
+        {% for message in messages %}
+          <tr>
+            <td>{{ message.name }}</td>
+            <td>{{ message.email }}</td>
+            <td>{{ message.message }}</td>
+            <td>{{ message.created_at.strftime("%Y-%m-%d") }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

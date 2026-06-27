@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="auth-panel">
+  <form class="form-card" method="post">
+    <h1>Register</h1>
+    {% if error %}<p class="alert">{{ error }}</p>{% endif %}
+    <label>Name <input type="text" name="name" required></label>
+    <label>Email <input type="email" name="email" required></label>
+    <label>Preferred language
+      <select name="language">
+        <option>English</option>
+        <option>Hindi</option>
+        <option>Spanish</option>
+      </select>
+    </label>
+    <label>Password <input type="password" name="password" minlength="6" required></label>
+    <button class="button" type="submit">Create account</button>
+  </form>
+</section>
+{% endblock %}
